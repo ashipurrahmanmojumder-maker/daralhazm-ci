@@ -1,0 +1,22 @@
+name: Protected Docker smoke
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ashipurrahmanmojumder-maker/daralhazm
+          ref: 836df720440de245561e8ba88e026868945a7f95
+          path: reviewed-source
+          persist-credentials: false
+      - run: bash scripts/docker-preview-smoke.sh reviewed-source
