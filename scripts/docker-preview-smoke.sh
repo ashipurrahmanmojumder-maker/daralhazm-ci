@@ -2,7 +2,7 @@
 set -euo pipefail
 
 source_dir=${1:?Provide the clean reviewed checkout}
-test "$(git -C "$source_dir" rev-parse HEAD)" = 836df720440de245561e8ba88e026868945a7f95
+test "$(git -C "$source_dir" rev-parse HEAD)" = 56c7e76e94b2ba0be677fd4fd7ebf69b600fa1fd
 test -z "$(git -C "$source_dir" status --porcelain --untracked-files=all)"
 context=$(mktemp -d)
 image=daralhazm-preview-smoke
