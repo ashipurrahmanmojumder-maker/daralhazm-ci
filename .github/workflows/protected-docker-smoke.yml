@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: ashipurrahmanmojumder-maker/daralhazm
-          ref: 836df720440de245561e8ba88e026868945a7f95
+          ref: 56c7e76e94b2ba0be677fd4fd7ebf69b600fa1fd
           path: reviewed-source
           persist-credentials: false
       - run: bash scripts/docker-preview-smoke.sh reviewed-source
