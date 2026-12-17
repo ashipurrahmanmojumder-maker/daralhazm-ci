@@ -1,0 +1,23 @@
+name: Protected connectivity diagnostic validation
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ashipurrahmanmojumder-maker/daralhazm
+          ref: f6e96c7647dc5f7612071e52f35baf9d3c449760
+          path: reviewed-source
+          persist-credentials: false
+      - run: bash -n scripts/diagnostic-preview-smoke.sh
+      - run: bash scripts/diagnostic-preview-smoke.sh reviewed-source
