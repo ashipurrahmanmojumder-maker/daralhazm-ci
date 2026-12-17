@@ -12,7 +12,10 @@ git -C "$source_dir" archive HEAD | tar -x -C "$context"
 docker build --target builder --build-arg NEXT_PUBLIC_URL=https://daralhazm-protected-preview.onrender.com -t daralhazm-diagnostic-builder "$context"
 docker run --rm --network none --mount "type=bind,source=$context/tests,target=/builder/tests,readonly" daralhazm-diagnostic-builder sh -ec '
   test "$(node -p process.versions.node)" = 24.24.0
-  pnpm exec jest --runInBand tests/security/preview-connectivity-readiness.test.js tests/security/preview-readiness.test.js tests/security/preview-valkey.test.js
+  # Unit tests set their own deployment fixtures; do not inherit build-only settings.
+  unset APP_DEPLOYMENT_ENV VERCEL_ENV VERCEL APP_DOCKER_BUILD
+  export NODE_ENV=test
+  pnpm exec jest --runInBand --modulePathIgnorePatterns=/.next/standalone/ --runTestsByPath tests/security/preview-connectivity-readiness.test.js tests/security/preview-readiness.test.js tests/security/preview-valkey.test.js
   pnpm exec tsc --noEmit
 '
 docker build --build-arg NEXT_PUBLIC_URL=https://daralhazm-protected-preview.onrender.com -t "$image" "$context"
