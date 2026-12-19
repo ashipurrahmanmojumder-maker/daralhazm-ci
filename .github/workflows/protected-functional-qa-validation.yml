@@ -12,7 +12,9 @@ permissions:
 jobs:
   validate:
     # Automatic execution is limited to the explicitly authorized initial CI commit.
-    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'ci: validate protected functional QA candidate 94d5aee'
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      github.event.head_commit.message == 'ci: correct functional QA workflow trigger syntax'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
