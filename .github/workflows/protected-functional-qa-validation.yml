@@ -1,0 +1,31 @@
+name: Protected functional QA validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/protected-functional-qa-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    # Automatic execution is limited to the explicitly authorized initial CI commit.
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'ci: validate protected functional QA candidate 94d5aee'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: ashipurrahmanmojumder-maker/daralhazm
+          ref: 94d5aee41b123dc4f030f064100e70ecf3cd309c
+          path: reviewed-source
+          persist-credentials: false
+      - name: Check smoke script syntax
+        run: bash -n scripts/functional-qa-preview-smoke.sh
+      - name: Run focused regressions, TypeScript and protected Docker smoke
+        run: bash scripts/functional-qa-preview-smoke.sh reviewed-source
